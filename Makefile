@@ -81,7 +81,7 @@ $(DIST)/SHA256SUMS: $(addprefix $(DIST)/,$(MODULES))
 release: all
 	@test -n "$(TAG)" || { echo "usage: make release TAG=vX.Y.Z" >&2; exit 1; }
 	gh release create $(TAG) --repo LibrePaper/wasm-upstream --title $(TAG) \
-		--notes "Upstream WebAssembly builds, unmodified. pandoc.wasm is Pandoc 3.12.1, GPL-2.0-or-later (pandoc-COPYING.md, pandoc-COPYRIGHT), source https://github.com/jgm/pandoc/releases/tag/3.12.1. harper.wasm is the slim wasm of harper.js 2.13.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. page.wasm is the wasm of page-validation-wasm 0.12.1, MIT (page-LICENSE), with Adobe CMap resources under BSD-3-Clause and tables adapted from PDF.js under Apache-2.0 (page-THIRD_PARTY_NOTICES.md, page-LICENSE-APACHE), source https://github.com/JosephBARBIERDARNAL/page/tree/v0.12.1. See sources.lock for the pinned archives." \
+		--notes "Upstream WebAssembly builds, unmodified. pandoc.wasm is Pandoc 3.14, GPL-2.0-or-later (pandoc-COPYING.md, pandoc-COPYRIGHT), source https://github.com/jgm/pandoc/releases/tag/3.14. harper.wasm is the slim wasm of harper.js 3.2.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. page.wasm is the wasm of page-validation-wasm 0.12.1, MIT (page-LICENSE), with Adobe CMap resources under BSD-3-Clause and tables adapted from PDF.js under Apache-2.0 (page-THIRD_PARTY_NOTICES.md, page-LICENSE-APACHE), source https://github.com/JosephBARBIERDARNAL/page/tree/v0.12.1. See sources.lock for the pinned archives." \
 		$(addprefix $(DIST)/,$(FILES)) $(DIST)/SHA256SUMS
 
 clean:
