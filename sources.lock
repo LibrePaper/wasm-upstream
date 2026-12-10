@@ -1,6 +1,6 @@
 # name  url  sha256
-pandoc-wasm  https://github.com/jgm/pandoc/releases/download/3.12.1/pandoc-3.12.1.wasm.zip                                     976eedd4e516b4b137cda2091595d1bd998c7d66553de4cf65337b44a2c72c2d
-harper-js    https://registry.npmjs.org/harper.js/-/harper.js-2.13.0.tgz                                                       dc0c483db614ec76a7cb4718d9496edde2890280bf778d4aa4c8195b5ffbcb2d
+pandoc-wasm  https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-wasm.zip                                         84e1023db1892cfdeb9ee518b8d95e6f6c667bbde7c99f24ec889a2099367ee5
+harper-js    https://registry.npmjs.org/harper.js/-/harper.js-3.2.0.tgz                                                        99bbcbb4cbd630d2e802fd693a826926b1726ca1ac40ef109127a215d9fa2da6
 page-wasm    https://registry.npmjs.org/page-validation-wasm/-/page-validation-wasm-0.12.1.tgz                                 da073dbd4c5eb85a2a48862e43c5c83c4d550143a77e4708471d325ac42b6423
 page-notices https://raw.githubusercontent.com/JosephBARBIERDARNAL/page/v0.12.1/crates/page_validation/THIRD_PARTY_NOTICES.md  61e8bdebc3bad21a0894542e779dd5d41140d224a5df5b8f5d0a474cb31eb274
 page-apache  https://raw.githubusercontent.com/JosephBARBIERDARNAL/page/v0.12.1/crates/page_validation/LICENSE-APACHE          cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
