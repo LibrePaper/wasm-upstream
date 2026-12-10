@@ -36,7 +36,8 @@ $(DOWNLOADS)/%:
 # Pandoc's official WebAssembly build, from its release.
 build/pandoc: $(DOWNLOADS)/pandoc-wasm
 	rm -rf $@ && mkdir -p $@
-	unzip -j -o $< pandoc-wasm/pandoc.wasm pandoc-wasm/COPYING.md pandoc-wasm/COPYRIGHT -d $@
+	# The folder inside the zip is named for the release (pandoc-3.14-wasm/ since 3.13).
+	unzip -j -o $< '*/pandoc.wasm' '*/COPYING.md' '*/COPYRIGHT' -d $@
 
 # Harper's slim wasm, from the harper.js npm package. The package's JavaScript
 # glue only works with the wasm of the same release, so LibrePaper pins both
