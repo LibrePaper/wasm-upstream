@@ -12,8 +12,8 @@ CURL ?= curl -fL
 LOCK := sources.lock
 DOWNLOADS := build/downloads
 DIST := dist
-MODULES := pandoc.wasm harper.wasm
-FILES := $(MODULES) pandoc-COPYING.md pandoc-COPYRIGHT harper-LICENSE
+MODULES := pandoc.wasm harper.wasm page.wasm
+FILES := $(MODULES) pandoc-COPYING.md pandoc-COPYRIGHT harper-LICENSE page-LICENSE page-THIRD_PARTY_NOTICES.md page-LICENSE-APACHE
 
 # lock_field NAME COLUMN prints one column of the sources.lock row called NAME.
 lock_field = $(shell awk -v n='$(1)' '$$1 == n { print $$$(2) }' $(LOCK))
@@ -45,6 +45,15 @@ build/harper: $(DOWNLOADS)/harper-js
 	rm -rf $@ && mkdir -p $@
 	tar -xzf $< -C $@ --strip-components=1 package/LICENSE package/dist/harper_wasm_slim_bg.wasm
 
+# Page's wasm, from the page-validation-wasm npm package. The package's JavaScript
+# glue only works with the wasm of the same release, so LibrePaper keeps a copy
+# of that glue pinned to the same version. The npm package carries only the MIT
+# licence, so the third-party notices (Adobe CMaps, BSD-3-Clause; tables adapted
+# from PDF.js, Apache-2.0) come from the upstream tag.
+build/page: $(DOWNLOADS)/page-wasm
+	rm -rf $@ && mkdir -p $@
+	tar -xzf $< -C $@ --strip-components=1 package/LICENSE package/dist/page_validation_bg.wasm
+
 $(DIST)/pandoc.wasm: build/pandoc
 	mkdir -p $(@D) && cp $</pandoc.wasm $@
 $(DIST)/pandoc-COPYING.md: build/pandoc
@@ -55,6 +64,14 @@ $(DIST)/harper.wasm: build/harper
 	mkdir -p $(@D) && cp $</dist/harper_wasm_slim_bg.wasm $@
 $(DIST)/harper-LICENSE: build/harper
 	mkdir -p $(@D) && cp $</LICENSE $@
+$(DIST)/page.wasm: build/page
+	mkdir -p $(@D) && cp $</dist/page_validation_bg.wasm $@
+$(DIST)/page-LICENSE: build/page
+	mkdir -p $(@D) && cp $</LICENSE $@
+$(DIST)/page-THIRD_PARTY_NOTICES.md: $(DOWNLOADS)/page-notices
+	mkdir -p $(@D) && cp $< $@
+$(DIST)/page-LICENSE-APACHE: $(DOWNLOADS)/page-apache
+	mkdir -p $(@D) && cp $< $@
 
 $(DIST)/SHA256SUMS: $(addprefix $(DIST)/,$(MODULES))
 	cd $(DIST) && sha256sum $(MODULES) > SHA256SUMS
@@ -63,7 +80,7 @@ $(DIST)/SHA256SUMS: $(addprefix $(DIST)/,$(MODULES))
 release: all
 	@test -n "$(TAG)" || { echo "usage: make release TAG=vX.Y.Z" >&2; exit 1; }
 	gh release create $(TAG) --repo LibrePaper/wasm-upstream --title $(TAG) \
-		--notes "Upstream WebAssembly builds, unmodified. pandoc.wasm is Pandoc 3.12.1, GPL-2.0-or-later (pandoc-COPYING.md, pandoc-COPYRIGHT), source https://github.com/jgm/pandoc/releases/tag/3.12.1. harper.wasm is the slim wasm of harper.js 2.13.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. See sources.lock for the pinned archives." \
+		--notes "Upstream WebAssembly builds, unmodified. pandoc.wasm is Pandoc 3.12.1, GPL-2.0-or-later (pandoc-COPYING.md, pandoc-COPYRIGHT), source https://github.com/jgm/pandoc/releases/tag/3.12.1. harper.wasm is the slim wasm of harper.js 2.13.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. page.wasm is the wasm of page-validation-wasm 0.12.1, MIT (page-LICENSE), with Adobe CMap resources under BSD-3-Clause and tables adapted from PDF.js under Apache-2.0 (page-THIRD_PARTY_NOTICES.md, page-LICENSE-APACHE), source https://github.com/JosephBARBIERDARNAL/page/tree/v0.12.1. See sources.lock for the pinned archives." \
 		$(addprefix $(DIST)/,$(FILES)) $(DIST)/SHA256SUMS
 
 clean:
