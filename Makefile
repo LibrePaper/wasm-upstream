@@ -25,7 +25,9 @@ lock_field = $(shell awk -v n='$(1)' '$$1 == n { print $$$(2) }' $(LOCK))
 all: $(addprefix $(DIST)/,$(FILES)) $(DIST)/SHA256SUMS
 
 # Download an archive, refuse it unless its sha256 matches sources.lock.
-$(DOWNLOADS)/%:
+# Depending on the lock means a changed pin rebuilds everything after it,
+# rather than releasing whatever an earlier build left in build/ and dist/.
+$(DOWNLOADS)/%: $(LOCK)
 	mkdir -p $(@D)
 	$(CURL) -o $@.part '$(call lock_field,$*,2)'
 	got=$$(sha256sum $@.part | cut -d' ' -f1); \
