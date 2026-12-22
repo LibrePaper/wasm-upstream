@@ -5,3 +5,4 @@ page-wasm    https://registry.npmjs.org/page-validation-wasm/-/page-validation-w
 page-notices https://raw.githubusercontent.com/JosephBARBIERDARNAL/page/v0.12.1/crates/page_validation/THIRD_PARTY_NOTICES.md  61e8bdebc3bad21a0894542e779dd5d41140d224a5df5b8f5d0a474cb31eb274
 page-apache  https://raw.githubusercontent.com/JosephBARBIERDARNAL/page/v0.12.1/crates/page_validation/LICENSE-APACHE          cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 texyon-wasm  https://registry.npmjs.org/@texyon/wasm/-/wasm-0.4.0.tgz  b6299e38327d4ec1fc712f5391cc12aafdc881e0c3b8959fcb22662ca0b2e64f
+quarto-q2    https://codeload.github.com/quarto-dev/q2/tar.gz/refs/tags/v2.0.54  de2adebd79f46228412508310ffadea396754e2ea3e610958a8a215566a4ffa1
