@@ -6,7 +6,7 @@ unmodified except Quarto, which is built here from its source with one patch.
 
 | Module | Upstream | Licence |
 |---|---|---|
-| `pandoc.wasm` | the WebAssembly build attached to each [Pandoc release](https://github.com/jgm/pandoc/releases) | GPL-2.0-or-later (`pandoc-COPYING.md`, `pandoc-COPYRIGHT`) |
+| `weavon.wasm`, `weavon.js` | `weavon_wasm.wasm` and `core.mjs` from the [weavon](https://www.npmjs.com/package/weavon) npm package | MIT OR Apache-2.0 (`weavon-LICENSE-MIT`, `weavon-LICENSE-APACHE`), with other licences for parts (`weavon-THIRD_PARTY_NOTICES.md`, `weavon-third-party-licences.tar.gz`) |
 | `harper.wasm` | `dist/harper_wasm_slim_bg.wasm` from the [harper.js](https://www.npmjs.com/package/harper.js) npm package | Apache-2.0 (`harper-LICENSE`) |
 | `page.wasm` | `dist/page_validation_bg.wasm` from the [page-validation-wasm](https://www.npmjs.com/package/page-validation-wasm) npm package ([page](https://github.com/JosephBARBIERDARNAL/page)) | MIT (`page-LICENSE`), with BSD-3-Clause and Apache-2.0 parts (`page-THIRD_PARTY_NOTICES.md`, `page-LICENSE-APACHE`) |
 | `texyon.wasm`, `texyon-pack.tar.gz` | `dist/texyon_wasm.wasm` and `dist/texyon-pack.tar.gz` from [@texyon/wasm 0.4.0](https://www.npmjs.com/package/@texyon/wasm/v/0.4.0) | AGPL-3.0-or-later for the engine. See `texyon-LICENSE`, `texyon-THIRD_PARTY_NOTICES.md`, `texyon-AGPL-3.0.txt`, `texyon-GPL-2.0.txt`, and `texyon-LGPL-2.1.txt` |
@@ -19,12 +19,12 @@ here are MIT licensed.
 
 ## Build
 
-Run the build in a Nix shell that provides curl and unzip. Quarto also needs
+Run the build in a Nix shell that provides curl. Quarto also needs
 Docker, and takes about five minutes:
 
 ```sh
 # Downloads and checks the upstream archives, then copies the files into dist/.
-nix-shell -p curl unzip --run make
+nix-shell -p curl --run make
 ```
 
 ## Release
@@ -51,6 +51,10 @@ at the same time.
 page's wasm only works with the wasm-bindgen glue of the same release;
 LibrePaper keeps a copy of that glue in `web/src/lib/pdfcheck/page-glue.js`, so
 replace it when this module's version changes.
+
+Weavon's `weavon.js` only works with the `weavon.wasm` of the same release, so
+keep them pinned together. To move to a newer version, change its row in
+`sources.lock`.
 
 TeXyoN’s wasm and TeX pack are copied without modification from the same
 @texyon/wasm release and both appear in `SHA256SUMS`. Keep them pinned together.
