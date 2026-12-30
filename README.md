@@ -6,7 +6,7 @@ unmodified except Quarto, which is built here from its source with one patch.
 
 | Module | Upstream | Licence |
 |---|---|---|
-| `weavon.wasm`, `weavon.js` | `weavon_wasm.wasm` and `core.mjs` from the [weavon](https://www.npmjs.com/package/weavon) npm package | MIT OR Apache-2.0 (`weavon-LICENSE-MIT`, `weavon-LICENSE-APACHE`), with other licences for parts (`weavon-THIRD_PARTY_NOTICES.md`, `weavon-third-party-licences.tar.gz`) |
+| `weavon.wasm`, `weavon.js` | `weavon_wasm.wasm` and `core.mjs` (with one comment line added) from the [weavon](https://www.npmjs.com/package/weavon) npm package | MIT OR Apache-2.0 (`weavon-LICENSE-MIT`, `weavon-LICENSE-APACHE`), with other licences for parts (`weavon-THIRD_PARTY_NOTICES.md`, `weavon-third-party-licences.tar.gz`) |
 | `harper.wasm` | `dist/harper_wasm_slim_bg.wasm` from the [harper.js](https://www.npmjs.com/package/harper.js) npm package | Apache-2.0 (`harper-LICENSE`) |
 | `page.wasm` | `dist/page_validation_bg.wasm` from the [page-validation-wasm](https://www.npmjs.com/package/page-validation-wasm) npm package ([page](https://github.com/JosephBARBIERDARNAL/page)) | MIT (`page-LICENSE`), with BSD-3-Clause and Apache-2.0 parts (`page-THIRD_PARTY_NOTICES.md`, `page-LICENSE-APACHE`) |
 | `texyon.wasm`, `texyon-pack.tar.gz` | `dist/texyon_wasm.wasm` and `dist/texyon-pack.tar.gz` from [@texyon/wasm 0.4.0](https://www.npmjs.com/package/@texyon/wasm/v/0.4.0) | AGPL-3.0-or-later for the engine. See `texyon-LICENSE`, `texyon-THIRD_PARTY_NOTICES.md`, `texyon-AGPL-3.0.txt`, `texyon-GPL-2.0.txt`, and `texyon-LGPL-2.1.txt` |

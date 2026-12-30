@@ -96,8 +96,9 @@ $(DIST)/texyon-LGPL-2.1.txt: build/texyon
 
 $(DIST)/weavon.wasm: build/weavon
 	mkdir -p $(@D) && cp $</weavon_wasm.wasm $@
+# The added first line keeps LibrePaper's type check off this file.
 $(DIST)/weavon.js: build/weavon
-	mkdir -p $(@D) && cp $</core.mjs $@
+	mkdir -p $(@D) && { echo '// @ts-nocheck'; cat $</core.mjs; } > $@
 $(DIST)/weavon-LICENSE-MIT: build/weavon
 	mkdir -p $(@D) && cp $</LICENSE-MIT $@
 $(DIST)/weavon-LICENSE-APACHE: build/weavon
@@ -129,7 +130,7 @@ $(DIST)/SHA256SUMS: Makefile $(addprefix $(DIST)/,$(PAYLOADS))
 release: all
 	@test -n "$(TAG)" || { echo "usage: make release TAG=vX.Y.Z" >&2; exit 1; }
 	gh release create $(TAG) --repo LibrePaper/wasm-upstream --title $(TAG) \
-		--notes "Third-party WebAssembly builds, unmodified except quarto.wasm. weavon.wasm and weavon.js are from the weavon 0.3.3 npm package, MIT OR Apache-2.0 (weavon-LICENSE-MIT, weavon-LICENSE-APACHE), with other licences for parts of it (weavon-THIRD_PARTY_NOTICES.md, weavon-third-party-licences.tar.gz), source https://github.com/weavon/weavon/tree/v0.3.3. harper.wasm is the slim wasm of harper.js 3.2.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. page.wasm is the wasm of page-validation-wasm 0.12.1, MIT (page-LICENSE), with Adobe CMap resources under BSD-3-Clause and tables adapted from PDF.js under Apache-2.0 (page-THIRD_PARTY_NOTICES.md, page-LICENSE-APACHE), source https://github.com/JosephBARBIERDARNAL/page/tree/v0.12.1. texyon.wasm and texyon-pack.tar.gz are from @texyon/wasm 0.4.0, AGPL-3.0-or-later for the engine (texyon-LICENSE, texyon-THIRD_PARTY_NOTICES.md, texyon-AGPL-3.0.txt, texyon-GPL-2.0.txt, texyon-LGPL-2.1.txt), source https://github.com/texyon-org/texyon/tree/wasm-v0.4.0 and dependency sources https://github.com/texyon-org/texyon/releases/tag/vendor-deps. quarto.wasm and quarto.js are Quarto 2 v2.0.54 with the patch in quarto/, MIT (quarto-LICENSE), with other licences for parts of it (quarto-THIRD_PARTY_NOTICES.md and the other quarto- files), source https://github.com/quarto-dev/q2/tree/v2.0.54. See sources.lock for the pinned archives." \
+		--notes "Third-party WebAssembly builds, unmodified except quarto.wasm. weavon.wasm and weavon.js are from the weavon 0.3.3 npm package (weavon.js is its core.mjs with one comment line added), MIT OR Apache-2.0 (weavon-LICENSE-MIT, weavon-LICENSE-APACHE), with other licences for parts of it (weavon-THIRD_PARTY_NOTICES.md, weavon-third-party-licences.tar.gz), source https://github.com/weavon/weavon/tree/v0.3.3. harper.wasm is the slim wasm of harper.js 3.2.0, Apache-2.0 (harper-LICENSE), source https://github.com/Automattic/harper. page.wasm is the wasm of page-validation-wasm 0.12.1, MIT (page-LICENSE), with Adobe CMap resources under BSD-3-Clause and tables adapted from PDF.js under Apache-2.0 (page-THIRD_PARTY_NOTICES.md, page-LICENSE-APACHE), source https://github.com/JosephBARBIERDARNAL/page/tree/v0.12.1. texyon.wasm and texyon-pack.tar.gz are from @texyon/wasm 0.4.0, AGPL-3.0-or-later for the engine (texyon-LICENSE, texyon-THIRD_PARTY_NOTICES.md, texyon-AGPL-3.0.txt, texyon-GPL-2.0.txt, texyon-LGPL-2.1.txt), source https://github.com/texyon-org/texyon/tree/wasm-v0.4.0 and dependency sources https://github.com/texyon-org/texyon/releases/tag/vendor-deps. quarto.wasm and quarto.js are Quarto 2 v2.0.54 with the patch in quarto/, MIT (quarto-LICENSE), with other licences for parts of it (quarto-THIRD_PARTY_NOTICES.md and the other quarto- files), source https://github.com/quarto-dev/q2/tree/v2.0.54. See sources.lock for the pinned archives." \
 		$(addprefix $(DIST)/,$(FILES)) $(DIST)/SHA256SUMS
 
 clean:
